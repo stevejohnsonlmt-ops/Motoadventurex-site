@@ -1,4 +1,5 @@
 import "./styles.css";
+import { FEATURED_VIDEO_CAPTION, FEATURED_VIDEO_ID, FEATURED_VIDEO_TITLE } from "./config.js";
 import { gearItems } from "./gear.js";
 import fallbackVideos from "./fallback-videos.json";
 
@@ -329,5 +330,55 @@ function renderGear() {
   });
 }
 
+function renderMontage() {
+  const player = document.querySelector("#montage-player");
+  const titleEl = document.querySelector("#montage-title");
+  const captionEl = document.querySelector("#montage-caption");
+  if (!player) return;
+
+  if (titleEl) titleEl.textContent = FEATURED_VIDEO_TITLE;
+  if (captionEl) captionEl.textContent = FEATURED_VIDEO_CAPTION;
+
+  const videoId = String(FEATURED_VIDEO_ID || "").trim();
+  player.replaceChildren();
+
+  if (VIDEO_ID.test(videoId)) {
+    const frame = document.createElement("div");
+    frame.className = "montage-frame";
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}`;
+    iframe.title = FEATURED_VIDEO_TITLE;
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.loading = "lazy";
+    frame.append(iframe);
+    player.append(frame);
+    return;
+  }
+
+  const placeholder = document.createElement("div");
+  placeholder.className = "montage-placeholder";
+  const label = document.createElement("p");
+  label.className = "eyebrow";
+  label.textContent = "Coming soon";
+  const heading = document.createElement("p");
+  heading.className = "montage-placeholder-title";
+  heading.textContent = "Montage coming soon";
+  const note = document.createElement("p");
+  note.textContent =
+    "The 2026 Year in Review will play here once the video is published. Subscribe so you do not miss it.";
+  const subscribe = document.createElement("a");
+  subscribe.className = "btn";
+  subscribe.href = "https://www.youtube.com/@motoadventurex?sub_confirmation=1";
+  subscribe.target = "_blank";
+  subscribe.rel = "noopener noreferrer";
+  subscribe.textContent = "Subscribe on YouTube";
+  placeholder.append(label, heading, note, subscribe);
+  player.append(placeholder);
+}
+
+renderMontage();
 renderGear();
 loadVideos();
