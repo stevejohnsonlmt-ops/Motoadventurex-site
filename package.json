@@ -1,0 +1,17 @@
+{
+  "name": "moto-adventure-x",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Moto Adventure X — Husqvarna 701 Enduro adventures from Oregon",
+  "scripts": {
+    "fetch-videos": "node scripts/fetch-videos.mjs",
+    "dev": "node scripts/fetch-videos.mjs && vite",
+    "build": "node scripts/fetch-videos.mjs && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "start": "node server.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}
