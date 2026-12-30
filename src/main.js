@@ -1,17 +1,25 @@
 import "./styles.css";
-import { FEATURED_VIDEO_CAPTION, FEATURED_VIDEO_ID, FEATURED_VIDEO_TITLE } from "./config.js";
-import { gearItems } from "./gear.js";
 import fallbackVideos from "./fallback-videos.json";
+import {
+  INSTAGRAM_URL,
+  STEVE_PHOTO,
+  STEVE_PHOTO_IS_PLACEHOLDER,
+  STEVE_PHOTO_WEBP,
+  YOUTUBE_URL,
+} from "./config.js";
 
-const CHANNEL_URL = "https://www.youtube.com/@motoadventurex";
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 
 const navToggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector("#site-nav");
 const grid = document.querySelector("#video-grid");
-const feature = document.querySelector("#video-feature");
 const statusEl = document.querySelector("#video-status");
-const gearGrid = document.querySelector("#gear-grid");
+const searchToggle = document.querySelector(".search-toggle");
+const searchPanel = document.querySelector("#site-search");
+const searchInput = document.querySelector("#search-input");
+const searchResults = document.querySelector("#search-results");
+const instagramLink = document.querySelector("#instagram-link");
+const instagramFooter = document.querySelector("#instagram-footer");
 
 navToggle?.addEventListener("click", () => {
   const open = nav.classList.toggle("is-open");
@@ -25,13 +33,40 @@ nav?.querySelectorAll("a").forEach((link) => {
   });
 });
 
+function setupInstagram() {
+  const url = String(INSTAGRAM_URL || "").trim();
+  [instagramLink, instagramFooter].forEach((el) => {
+    if (!el) return;
+    if (url) {
+      el.href = url;
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+      el.removeAttribute("title");
+      if (el.id === "instagram-link") el.setAttribute("aria-label", "Moto Adventure X on Instagram");
+    } else {
+      el.href = "#about";
+      el.title = "Instagram URL not confirmed yet — add it in src/config.js";
+    }
+  });
+}
+
+function setupStevePhoto() {
+  const img = document.querySelector("#steve-photo");
+  const webp = document.querySelector("#steve-photo-webp");
+  const note = document.querySelector("#steve-photo-note");
+  if (img) img.src = STEVE_PHOTO;
+  if (webp) webp.srcset = STEVE_PHOTO_WEBP;
+  if (note) note.hidden = !STEVE_PHOTO_IS_PLACEHOLDER;
+  if (img && !STEVE_PHOTO_IS_PLACEHOLDER) {
+    img.alt = "Steve Johnson, creator of Moto Adventure X";
+  }
+}
+
 function splitTitle(title) {
-  const hashtags = title.match(/#[^\s#]+/g) || [];
-  const clean = title.replace(/#[^\s#]+/g, "").replace(/\s+/g, " ").trim();
-  return {
-    clean: clean || title,
-    hashtags: hashtags.join(" "),
-  };
+  return String(title || "Untitled video")
+    .replace(/#[^\s#]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function formatDate(value) {
@@ -56,12 +91,12 @@ function safeVideo(video) {
     url: isShort
       ? `https://www.youtube.com/shorts/${video.id}`
       : `https://www.youtube.com/watch?v=${video.id}`,
-    embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
-    thumbnail: `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`,
+    thumbnail: `https://i.ytimg.com/vi/${video.id}/hq720.jpg`,
   };
 }
 
 function setStatus(message) {
+  if (!statusEl) return;
   if (!message) {
     statusEl.hidden = true;
     statusEl.textContent = "";
@@ -71,170 +106,68 @@ function setStatus(message) {
   statusEl.textContent = message;
 }
 
-function mountPlayer(container, video) {
-  const button = container.querySelector(".play-btn");
-  button?.addEventListener("click", () => {
-    const iframe = document.createElement("iframe");
-    iframe.src = `${video.embedUrl}?autoplay=1&rel=0`;
-    iframe.title = video.title;
-    iframe.allow =
-      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    container.replaceChildren(iframe);
-  });
-}
-
-function renderFeature(video, upNext = []) {
-  feature.hidden = false;
-  feature.classList.toggle("is-short", video.isShort);
-  feature.replaceChildren();
-
-  const player = document.createElement("div");
-  player.className = "player";
-
-  const img = document.createElement("img");
-  img.src = video.thumbnail;
-  img.alt = "";
-  img.loading = "eager";
-
-  const button = document.createElement("button");
-  button.className = "play-btn";
-  button.type = "button";
-  button.setAttribute("aria-label", `Play ${video.title}`);
-  const icon = document.createElement("span");
-  icon.setAttribute("aria-hidden", "true");
-  icon.textContent = "▶";
-  button.append(icon);
-
-  player.append(img, button);
-
-  const meta = document.createElement("div");
-  meta.className = "video-meta";
-  const kicker = document.createElement("p");
-  kicker.className = "eyebrow";
-  kicker.textContent = video.isShort ? "Short" : "Video";
-  const parts = splitTitle(video.title);
-  const heading = document.createElement("h3");
-  heading.textContent = parts.clean;
-  const date = document.createElement("p");
-  date.textContent = formatDate(video.published);
-  meta.append(kicker, heading, date);
-  if (parts.hashtags) {
-    const tags = document.createElement("p");
-    tags.className = "hashtags";
-    tags.textContent = parts.hashtags;
-    meta.append(tags);
-  }
-  const watch = document.createElement("p");
-  const link = document.createElement("a");
-  link.href = video.url;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.textContent = "Open on YouTube";
-  watch.append(link);
-  const subscribe = document.createElement("p");
-  const subscribeLink = document.createElement("a");
-  subscribeLink.className = "btn";
-  subscribeLink.href = "https://www.youtube.com/@motoadventurex?sub_confirmation=1";
-  subscribeLink.target = "_blank";
-  subscribeLink.rel = "noopener noreferrer";
-  subscribeLink.textContent = "Subscribe for more";
-  subscribe.append(subscribeLink);
-  meta.append(watch, subscribe);
-
-  if (upNext.length) {
-    const next = document.createElement("div");
-    next.className = "up-next";
-    const nextLabel = document.createElement("p");
-    nextLabel.className = "eyebrow";
-    nextLabel.textContent = "Up next";
-    next.append(nextLabel);
-    upNext.forEach((item) => {
-      const row = document.createElement("button");
-      row.type = "button";
-      row.className = "up-next-item";
-      const thumb = document.createElement("img");
-      thumb.src = item.thumbnail;
-      thumb.alt = "";
-      const label = document.createElement("span");
-      label.textContent = splitTitle(item.title).clean;
-      row.append(thumb, label);
-      row.addEventListener("click", () => {
-        renderFeature(item, [video, ...upNext.filter((entry) => entry.id !== item.id)].slice(0, 3));
-        feature.scrollIntoView({ behavior: "smooth", block: "center" });
-      });
-      next.append(row);
-    });
-    meta.append(next);
-  }
-
-  feature.append(player, meta);
-  mountPlayer(player, video);
-}
-
-function renderCard(video) {
-  const card = document.createElement("article");
-  card.className = `video-card${video.isShort ? " is-short" : ""}`;
-
-  const player = document.createElement("div");
-  player.className = "player";
-  const img = document.createElement("img");
-  img.src = video.thumbnail;
-  img.alt = "";
-  img.loading = "lazy";
-  const button = document.createElement("button");
-  button.className = "play-btn";
-  button.type = "button";
-  button.setAttribute("aria-label", `Play ${video.title}`);
-  const icon = document.createElement("span");
-  icon.setAttribute("aria-hidden", "true");
-  icon.textContent = "▶";
-  button.append(icon);
-  player.append(img, button);
-
-  const meta = document.createElement("div");
-  meta.className = "video-meta";
-  const parts = splitTitle(video.title);
-  const heading = document.createElement("h3");
-  heading.textContent = parts.clean;
-  const date = document.createElement("p");
-  date.textContent = [video.isShort ? "Short" : "Video", formatDate(video.published)]
-    .filter(Boolean)
-    .join(" · ");
-  meta.append(heading, date);
-
-  card.append(player, meta);
-  mountPlayer(player, video);
-  return card;
-}
-
 function renderVideos(videos, source) {
-  const clean = videos.map(safeVideo).filter(Boolean);
+  const clean = videos.map(safeVideo).filter(Boolean).slice(0, 4);
   grid.replaceChildren();
 
   if (!clean.length) {
-    feature.hidden = true;
     setStatus("Latest videos could not be loaded right now. Watch the channel on YouTube.");
     const fallback = document.createElement("p");
     const link = document.createElement("a");
-    link.href = CHANNEL_URL;
+    link.href = YOUTUBE_URL;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "Open Moto Adventure X on YouTube";
     fallback.append(link);
     grid.append(fallback);
-    return;
+    return [];
   }
 
   if (source === "fallback" || source === "build") {
-    setStatus("Showing the latest saved uploads. The live YouTube feed will refresh when it is available.");
+    setStatus("Showing the latest saved uploads. The live YouTube feed will refresh on the next site build.");
   } else {
     setStatus("");
   }
 
-  renderFeature(clean[0], clean.slice(1, 4));
-  clean.slice(1, 10).forEach((video) => grid.append(renderCard(video)));
+  clean.forEach((video) => {
+    const card = document.createElement("article");
+    card.className = "video-card";
+    const link = document.createElement("a");
+    link.href = video.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    const thumb = document.createElement("div");
+    thumb.className = "video-thumb";
+    const img = document.createElement("img");
+    img.src = video.thumbnail;
+    img.alt = "";
+    img.loading = "lazy";
+    img.width = 1280;
+    img.height = 720;
+    img.style.aspectRatio = "16 / 9";
+    img.addEventListener("error", () => {
+      img.src = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+    });
+    const badge = document.createElement("span");
+    badge.className = "video-badge";
+    badge.textContent = video.isShort ? "Short" : "Video";
+    thumb.append(img, badge);
+
+    const copy = document.createElement("div");
+    copy.className = "video-copy";
+    const heading = document.createElement("h3");
+    heading.textContent = splitTitle(video.title);
+    const meta = document.createElement("p");
+    meta.textContent = formatDate(video.published);
+    copy.append(heading, meta);
+
+    link.append(thumb, copy);
+    card.append(link);
+    grid.append(card);
+  });
+
+  return clean;
 }
 
 async function loadJson(url) {
@@ -249,8 +182,7 @@ async function loadVideos() {
     try {
       const data = await loadJson(source);
       if (Array.isArray(data.videos) && data.videos.length) {
-        renderVideos(data.videos, data.source || "rss");
-        return;
+        return renderVideos(data.videos, data.source || "rss");
       }
     } catch {
       // Try the next source, then the bundled fallback.
@@ -258,127 +190,109 @@ async function loadVideos() {
   }
 
   if (fallbackVideos?.videos?.length) {
-    renderVideos(fallbackVideos.videos, "fallback");
-    return;
+    return renderVideos(fallbackVideos.videos, "fallback");
   }
 
-  renderVideos([], "fallback");
+  return renderVideos([], "fallback");
 }
 
-function isSafeHttpUrl(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" || url.protocol === "http:";
-  } catch {
-    return false;
-  }
-}
+function setupSearch(videos) {
+  const pages = [
+    { title: "Featured Adventures", href: "#adventures", hay: "adventures oregon backcountry cascades high desert rides", kind: "Page" },
+    { title: "The Garage", href: "#garage", hay: "garage husqvarna 701 enduro fe 350s bikes builds", kind: "Page" },
+    { title: "Gear Reviews", href: "#gear", hay: "gear reviews luggage cockpit accessories", kind: "Page" },
+    { title: "Latest Videos", href: "#videos", hay: "videos youtube latest", kind: "Page" },
+    { title: "Meet Steve", href: "#about", hay: "steve about story oregon", kind: "Page" },
+    ...videos.map((video) => ({
+      title: splitTitle(video.title),
+      href: video.url,
+      hay: `${video.title} video youtube`,
+      external: true,
+      kind: "Video",
+    })),
+  ];
 
-function renderGear() {
-  gearGrid.replaceChildren();
-  gearItems.forEach((item) => {
-    const card = document.createElement("article");
-    card.className = `gear-card${item.placeholder ? " is-placeholder" : ""}`;
-    const body = document.createElement("div");
-    body.className = "gear-body";
+  searchToggle?.addEventListener("click", () => {
+    const open = searchPanel.hidden;
+    searchPanel.hidden = !open;
+    searchToggle.setAttribute("aria-expanded", String(open));
+    if (open) searchInput?.focus();
+  });
 
-    if (item.placeholder) {
-      const badge = document.createElement("span");
-      badge.className = "badge";
-      badge.textContent = "Placeholder — edit this card";
-      body.append(badge);
+  searchInput?.addEventListener("input", () => {
+    const query = searchInput.value.trim().toLowerCase();
+    searchResults.replaceChildren();
+    if (!query) {
+      searchResults.hidden = true;
+      return;
     }
-
-    const category = document.createElement("p");
-    category.className = "eyebrow";
-    category.textContent = item.category;
-    const heading = document.createElement("h3");
-    heading.textContent = item.name;
-    const summary = document.createElement("p");
-    summary.textContent = item.summary;
-    body.append(category, heading, summary);
-
-    const links = document.createElement("div");
-    links.className = "gear-links";
-
-    if (item.videoUrl && isSafeHttpUrl(item.videoUrl)) {
-      const videoLink = document.createElement("a");
-      videoLink.href = item.videoUrl;
-      videoLink.target = "_blank";
-      videoLink.rel = "noopener noreferrer";
-      videoLink.textContent = "Watch the video";
-      links.append(videoLink);
-    }
-
-    if (item.affiliateUrl && isSafeHttpUrl(item.affiliateUrl)) {
-      const affiliate = document.createElement("a");
-      affiliate.href = item.affiliateUrl;
-      affiliate.target = "_blank";
-      affiliate.rel = "noopener noreferrer sponsored";
-      affiliate.textContent = "View gear";
-      links.append(affiliate);
+    const matches = pages.filter((item) => `${item.title} ${item.hay}`.toLowerCase().includes(query)).slice(0, 8);
+    if (!matches.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "No matches on this page.";
+      searchResults.append(empty);
     } else {
-      const slot = document.createElement("span");
-      slot.className = "affiliate-slot";
-      slot.textContent = "Affiliate link: add later in src/gear.js";
-      links.append(slot);
+      matches.forEach((item) => {
+        const link = document.createElement("a");
+        link.href = item.href;
+        link.textContent = `${item.kind}: ${item.title}`;
+        if (item.external) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+        searchResults.append(link);
+      });
     }
-
-    body.append(links);
-    card.append(body);
-    gearGrid.append(card);
+    searchResults.hidden = false;
   });
 }
 
-function renderMontage() {
-  const player = document.querySelector("#montage-player");
-  const titleEl = document.querySelector("#montage-title");
-  const captionEl = document.querySelector("#montage-caption");
-  if (!player) return;
+function setupActiveNav() {
+  const links = [...document.querySelectorAll(".site-nav a")];
+  const sections = [
+    { id: "top", nav: "home" },
+    { id: "adventures", nav: "adventures" },
+    { id: "garage", nav: "garage" },
+    { id: "gear", nav: "gear" },
+    { id: "videos", nav: "videos" },
+    { id: "about", nav: "about" },
+  ];
 
-  if (titleEl) titleEl.textContent = FEATURED_VIDEO_TITLE;
-  if (captionEl) captionEl.textContent = FEATURED_VIDEO_CAPTION;
+  const setActive = (name) => {
+    links.forEach((link) => link.classList.toggle("is-active", link.dataset.nav === name));
+  };
 
-  const videoId = String(FEATURED_VIDEO_ID || "").trim();
-  player.replaceChildren();
+  const headerOffset = () => {
+    const header = document.querySelector(".site-header");
+    return (header?.offsetHeight || 78) + 28;
+  };
 
-  if (VIDEO_ID.test(videoId)) {
-    const frame = document.createElement("div");
-    frame.className = "montage-frame";
-    const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}`;
-    iframe.title = FEATURED_VIDEO_TITLE;
-    iframe.allow =
-      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    iframe.loading = "lazy";
-    frame.append(iframe);
-    player.append(frame);
-    return;
-  }
+  const update = () => {
+    const marker = window.scrollY + headerOffset();
+    let current = "home";
+    sections.forEach((section) => {
+      const el = document.getElementById(section.id);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      if (top <= marker) current = section.nav;
+    });
+    setActive(current);
+  };
 
-  const placeholder = document.createElement("div");
-  placeholder.className = "montage-placeholder";
-  const label = document.createElement("p");
-  label.className = "eyebrow";
-  label.textContent = "Coming soon";
-  const heading = document.createElement("p");
-  heading.className = "montage-placeholder-title";
-  heading.textContent = "Montage coming soon";
-  const note = document.createElement("p");
-  note.textContent =
-    "The 2026 Year in Review will play here once the video is published. Subscribe so you do not miss it.";
-  const subscribe = document.createElement("a");
-  subscribe.className = "btn";
-  subscribe.href = "https://www.youtube.com/@motoadventurex?sub_confirmation=1";
-  subscribe.target = "_blank";
-  subscribe.rel = "noopener noreferrer";
-  subscribe.textContent = "Subscribe on YouTube";
-  placeholder.append(label, heading, note, subscribe);
-  player.append(placeholder);
+  links.forEach((link) => {
+    link.addEventListener("click", () => setActive(link.dataset.nav));
+  });
+
+  setActive("home");
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  window.addEventListener("hashchange", () => {
+    window.setTimeout(update, 80);
+  });
 }
 
-renderMontage();
-renderGear();
-loadVideos();
+setupInstagram();
+setupStevePhoto();
+setupActiveNav();
+loadVideos().then((videos) => setupSearch(videos || []));

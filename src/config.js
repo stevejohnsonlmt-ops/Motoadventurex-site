@@ -1,16 +1,22 @@
 /**
- * Homepage featured montage.
+ * Site settings that are easy to swap later.
  *
- * FEATURED_VIDEO_ID: paste the 11-character YouTube video ID here.
- * Example: if the watch URL is https://www.youtube.com/watch?v=abcdefghijk
- * set FEATURED_VIDEO_ID to "abcdefghijk".
+ * STEVE_PHOTO: replace public/images/steve.jpg (and steve.webp if you have one)
+ * with a real photo of Steve. Keep the same filenames and the Meet Steve
+ * section will pick it up. Until then the placeholder image is used.
  *
- * Leave it empty ("") to show the "Montage coming soon" placeholder
- * instead of a broken embed.
+ * INSTAGRAM_URL: add the channel Instagram URL when it is confirmed.
+ * Leave empty to keep the Instagram icon visible with a note in the footer.
  */
-export const FEATURED_VIDEO_ID = "";
+export const STEVE_PHOTO = "./images/steve.jpg";
+export const STEVE_PHOTO_WEBP = "./images/steve.webp";
+export const STEVE_PHOTO_IS_PLACEHOLDER = true;
 
-export const FEATURED_VIDEO_TITLE = "2026 Year in Review";
+export const YOUTUBE_URL = "https://www.youtube.com/@MOTOADVENTUREX";
+export const YOUTUBE_SUBSCRIBE_URL =
+  "https://www.youtube.com/@MOTOADVENTUREX?sub_confirmation=1";
+export const X_URL = "https://x.com/MOTOADVENTUREX";
+export const INSTAGRAM_URL = "";
 
-export const FEATURED_VIDEO_CAPTION =
-  "A year-end montage of the rides, shop days, and Husqvarna 701 Enduro clips from 2026.";
+export const BUILD_701_VIDEO_URL = "https://www.youtube.com/watch?v=Q67PuqKj7vM";
+export const FE350_VIDEO_URL = "https://www.youtube.com/shorts/XParvHFltHQ";

@@ -1,7 +1,43 @@
 {
-  "source": "fallback",
-  "fetchedAt": "2026-12-25T07:09:41.194Z",
+  "source": "rss",
+  "fetchedAt": "2026-12-30T22:03:44.429Z",
   "videos": [
+    {
+      "id": "KtlIJ2nX8ac",
+      "title": "Moto Adventure X 2026 Year in Review | Husqvarna 701 Enduro & FE 350S",
+      "published": "2026-12-27T02:52:38+00:00",
+      "url": "https://www.youtube.com/watch?v=KtlIJ2nX8ac",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/KtlIJ2nX8ac",
+      "thumbnail": "https://i.ytimg.com/vi/KtlIJ2nX8ac/hqdefault.jpg",
+      "isShort": false
+    },
+    {
+      "id": "iEBGbZyORes",
+      "title": "Future X: One Ride Down the Oregon Coast | Moto Adventure X 2027",
+      "published": "2026-12-26T02:19:03+00:00",
+      "url": "https://www.youtube.com/watch?v=iEBGbZyORes",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/iEBGbZyORes",
+      "thumbnail": "https://i.ytimg.com/vi/iEBGbZyORes/hqdefault.jpg",
+      "isShort": false
+    },
+    {
+      "id": "z1jgH3kF9eM",
+      "title": "Future X",
+      "published": "2026-12-26T01:31:15+00:00",
+      "url": "https://www.youtube.com/watch?v=z1jgH3kF9eM",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/z1jgH3kF9eM",
+      "thumbnail": "https://i.ytimg.com/vi/z1jgH3kF9eM/hqdefault.jpg",
+      "isShort": false
+    },
+    {
+      "id": "Q67PuqKj7vM",
+      "title": "My 2023 Husqvarna 701 Enduro Build: Every Mod and Why",
+      "published": "2026-12-25T23:50:06+00:00",
+      "url": "https://www.youtube.com/watch?v=Q67PuqKj7vM",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/Q67PuqKj7vM",
+      "thumbnail": "https://i.ytimg.com/vi/Q67PuqKj7vM/hqdefault.jpg",
+      "isShort": false
+    },
     {
       "id": "LUnLrE0S55k",
       "title": "EBay Paddock stand with spools/ bobbins #dirtbike #husqvarnamotorcycles #enduro #motorcycle",
@@ -31,7 +67,7 @@
     },
     {
       "id": "ZqdBlCCOKS8",
-      "title": "Husqvarna 701 Enduro #adventure #enduromotorcycle #motorcycle #husqvarnamotorcycles",
+      "title": "Everything you need to know about the 701 Enduro #husqvarna #enduro #motorcyclelife",
       "published": "2026-07-17T01:12:18+00:00",
       "url": "https://www.youtube.com/shorts/ZqdBlCCOKS8",
       "embedUrl": "https://www.youtube-nocookie.com/embed/ZqdBlCCOKS8",
@@ -100,43 +136,6 @@
       "embedUrl": "https://www.youtube-nocookie.com/embed/kDN8f7VSAjk",
       "thumbnail": "https://i.ytimg.com/vi/kDN8f7VSAjk/hqdefault.jpg",
       "isShort": true
-    },
-    {
-      "id": "Lb8gxwHLdLY",
-      "title": "Husqvarna’s ready to get dirty! #dirtbikeadventures #motorcycle #dirtbike #builtforadventure #enduro",
-      "published": "2026-03-12T03:13:25+00:00",
-      "url": "https://www.youtube.com/shorts/Lb8gxwHLdLY",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/Lb8gxwHLdLY",
-      "thumbnail": "https://i.ytimg.com/vi/Lb8gxwHLdLY/hqdefault.jpg",
-      "isShort": true
-    },
-    {
-      "id": "7XIszA17wmA",
-      "title": "Husqvarna FE350s #adventurebike #dirtbikeadventures #dirtbike #motoadventure #enduro",
-      "published": "2026-02-09T20:03:58+00:00",
-      "url": "https://www.youtube.com/shorts/7XIszA17wmA",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/7XIszA17wmA",
-      "thumbnail": "https://i.ytimg.com/vi/7XIszA17wmA/hqdefault.jpg",
-      "isShort": true
-    },
-    {
-      "id": "0TNEcaLTvVg",
-      "title": "Husqvarna FE350s #adventurebike #dirtbikeadventures #giantloop #motorcycle",
-      "published": "2026-01-14T17:42:17+00:00",
-      "url": "https://www.youtube.com/shorts/0TNEcaLTvVg",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/0TNEcaLTvVg",
-      "thumbnail": "https://i.ytimg.com/vi/0TNEcaLTvVg/hqdefault.jpg",
-      "isShort": true
-    },
-    {
-      "id": "ktyhc8KW5Qg",
-      "title": "Husqvarna FE350a #adventurebike #dirtbikeadventures #giantloop #motorcycle #motoadventure #enduro",
-      "published": "2026-01-13T15:25:41+00:00",
-      "url": "https://www.youtube.com/shorts/ktyhc8KW5Qg",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/ktyhc8KW5Qg",
-      "thumbnail": "https://i.ytimg.com/vi/ktyhc8KW5Qg/hqdefault.jpg",
-      "isShort": true
     }
-  ],
-  "error": "Live RSS fetch failed; using the last saved video list."
+  ]
 }
