@@ -34,6 +34,7 @@ function liveRssPlugin() {
 }
 
 export default defineConfig({
+  base: "/Motoadventurex-site/",
   plugins: [liveRssPlugin()],
   server: {
     host: "127.0.0.1",
