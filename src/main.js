@@ -244,7 +244,7 @@ async function loadJson(url) {
 }
 
 async function loadVideos() {
-  const sources = ["/api/videos", "/videos.json"];
+  const sources = [`${import.meta.env.BASE_URL}api/videos`, `${import.meta.env.BASE_URL}videos.json`];
   for (const source of sources) {
     try {
       const data = await loadJson(source);

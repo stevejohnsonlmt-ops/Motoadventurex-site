@@ -34,7 +34,8 @@ function liveRssPlugin() {
 }
 
 export default defineConfig({
-  base: "/Motoadventurex-site/",
+  // Relative asset URLs work at the custom-domain root and on the github.io project path.
+  base: "./",
   plugins: [liveRssPlugin()],
   server: {
     host: "127.0.0.1",

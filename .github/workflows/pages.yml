@@ -29,6 +29,12 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
+      - name: Check Pages output
+        run: |
+          test -f dist/index.html
+          test -f dist/CNAME
+          grep -qx "motoadventurex.com" dist/CNAME
+          grep -q 'src="./assets/' dist/index.html
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
