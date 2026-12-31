@@ -1,16 +1,16 @@
 /**
- * Homepage featured montage.
+ * Site settings that are easy to swap later.
  *
- * FEATURED_VIDEO_ID: paste the 11-character YouTube video ID here.
- * Example: if the watch URL is https://www.youtube.com/watch?v=abcdefghijk
- * set FEATURED_VIDEO_ID to "abcdefghijk".
- *
- * Leave it empty ("") to show the "Montage coming soon" placeholder
- * instead of a broken embed.
+ * CHAT_HELPER_URL: hosted chat page embedded by the Ask Jack button.
+ * Swap this URL to point the helper at a different chat.
  */
-export const FEATURED_VIDEO_ID = "";
+export const YOUTUBE_URL = "https://www.youtube.com/@MOTOADVENTUREX";
+export const YOUTUBE_SUBSCRIBE_URL =
+  "https://www.youtube.com/@MOTOADVENTUREX?sub_confirmation=1";
+export const X_URL = "https://x.com/MOTOADVENTUREX";
 
-export const FEATURED_VIDEO_TITLE = "2026 Year in Review";
+export const BUILD_701_VIDEO_URL = "https://www.youtube.com/watch?v=Q67PuqKj7vM";
+export const FE350_VIDEO_URL = "https://www.youtube.com/shorts/XParvHFltHQ";
 
-export const FEATURED_VIDEO_CAPTION =
-  "A year-end montage of the rides, shop days, and Husqvarna 701 Enduro clips from 2026.";
+export const CHAT_HELPER_URL =
+  "https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=ecff6e0f-eecb-47a2-8400-307bc6d2cccd";
