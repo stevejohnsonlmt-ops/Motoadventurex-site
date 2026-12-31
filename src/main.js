@@ -1,6 +1,7 @@
 import "./styles.css";
 import fallbackVideos from "./fallback-videos.json";
 import {
+  CHAT_HELPER_URL,
   INSTAGRAM_URL,
   STEVE_PHOTO,
   STEVE_PHOTO_IS_PLACEHOLDER,
@@ -292,7 +293,123 @@ function setupActiveNav() {
   });
 }
 
+function setupChatHelper() {
+  const helper = document.querySelector("#chat-helper");
+  const toggle = document.querySelector("#chat-toggle");
+  const panel = document.querySelector("#chat-panel");
+  const closeBtn = document.querySelector("#chat-close");
+  const frame = document.querySelector("#chat-frame");
+  const fallback = document.querySelector("#chat-fallback");
+  const fallbackLink = document.querySelector("#chat-fallback-link");
+  const external = document.querySelector("#chat-external");
+  const url = String(CHAT_HELPER_URL || "").trim();
+
+  if (!helper || !toggle || !panel || !closeBtn || !frame || !url) return;
+
+  [fallbackLink, external].forEach((link) => {
+    if (link) link.href = url;
+  });
+
+  let loaded = false;
+  let loadTimer = 0;
+  let lastFocus = null;
+
+  const focusables = () =>
+    [...panel.querySelectorAll("a[href], button:not([disabled]), iframe")].filter(
+      (el) => !el.closest("[hidden]") && el.offsetParent !== null,
+    );
+
+  const showFallback = (openTab) => {
+    window.clearTimeout(loadTimer);
+    frame.hidden = true;
+    frame.removeAttribute("src");
+    if (fallback) fallback.hidden = false;
+    if (openTab) {
+      const opened = window.open(url, "_blank", "noopener,noreferrer");
+      if (!opened) fallbackLink?.focus();
+    } else {
+      fallbackLink?.focus();
+    }
+  };
+
+  const openChat = () => {
+    lastFocus = document.activeElement;
+    panel.hidden = false;
+    helper.classList.add("is-open");
+    toggle.setAttribute("aria-expanded", "true");
+    document.body.classList.add("chat-open");
+
+    if (!loaded) {
+      if (fallback) fallback.hidden = true;
+      frame.hidden = false;
+      frame.src = url;
+      window.clearTimeout(loadTimer);
+      loadTimer = window.setTimeout(() => {
+        if (!loaded) showFallback(true);
+      }, 8000);
+    }
+
+    closeBtn.focus();
+  };
+
+  const closeChat = () => {
+    panel.hidden = true;
+    helper.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("chat-open");
+    window.clearTimeout(loadTimer);
+    const restore = lastFocus && typeof lastFocus.focus === "function" ? lastFocus : toggle;
+    restore.focus();
+  };
+
+  frame.addEventListener("load", () => {
+    if (!frame.getAttribute("src")) return;
+    loaded = true;
+    window.clearTimeout(loadTimer);
+    // The embedded chat can take focus after load, which would swallow Escape.
+    window.setTimeout(() => {
+      if (!panel.hidden && document.activeElement === frame) closeBtn.focus();
+    }, 0);
+    window.setTimeout(() => {
+      if (!panel.hidden && document.activeElement === frame) closeBtn.focus();
+    }, 250);
+  });
+
+  frame.addEventListener("error", () => {
+    showFallback(true);
+  });
+
+  toggle.addEventListener("click", () => {
+    if (panel.hidden) openChat();
+    else closeChat();
+  });
+
+  closeBtn.addEventListener("click", closeChat);
+
+  document.addEventListener("keydown", (event) => {
+    if (panel.hidden) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeChat();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const items = focusables();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+}
+
 setupInstagram();
 setupStevePhoto();
 setupActiveNav();
+setupChatHelper();
 loadVideos().then((videos) => setupSearch(videos || []));

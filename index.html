@@ -376,6 +376,72 @@
       </div>
     </footer>
 
+    <div class="chat-helper" id="chat-helper">
+      <div
+        class="chat-panel"
+        id="chat-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="chat-panel-title"
+        hidden
+      >
+        <div class="chat-panel-bar">
+          <h2 id="chat-panel-title">Ask Jack</h2>
+          <a
+            class="chat-external"
+            id="chat-external"
+            href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=ecff6e0f-eecb-47a2-8400-307bc6d2cccd"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Open in a new tab</a>
+          <button class="chat-close" id="chat-close" type="button" aria-label="Close chat">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5z"
+              />
+            </svg>
+          </button>
+        </div>
+        <iframe
+          id="chat-frame"
+          class="chat-frame"
+          title="Ask Jack chat"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <div class="chat-fallback" id="chat-fallback" hidden>
+          <p>The chat could not be embedded on this page.</p>
+          <a
+            class="btn"
+            id="chat-fallback-link"
+            href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=ecff6e0f-eecb-47a2-8400-307bc6d2cccd"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Open Ask Jack</a>
+        </div>
+      </div>
+
+      <div class="chat-launcher">
+        <span class="chat-label" id="chat-label">Ask Jack</span>
+        <button
+          class="chat-button"
+          id="chat-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="chat-panel"
+          aria-label="Ask Jack"
+          title="Ask Jack"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm2 5v2h12V9H6zm0 4v2h8v-2H6z"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
