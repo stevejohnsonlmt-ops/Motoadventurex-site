@@ -32,8 +32,6 @@ The site reads the channel's public RSS feed at build time. No API key is requir
 
 ## Swap later
 
-- Meet Steve photo: replace `public/images/steve.jpg` and `public/images/steve.webp`, then set `STEVE_PHOTO_IS_PLACEHOLDER` to `false` in `src/config.js`.
-- Instagram URL: set `INSTAGRAM_URL` in `src/config.js` when the real handle is confirmed.
 - Ask Jack chat: set `CHAT_HELPER_URL` in `src/config.js`. The button embeds that page. If the embed cannot load, the chat opens in a new tab.
 - Colors and layout: `src/styles.css`
 - Homepage copy: `index.html`

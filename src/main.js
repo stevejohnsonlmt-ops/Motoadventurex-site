@@ -2,10 +2,6 @@ import "./styles.css";
 import fallbackVideos from "./fallback-videos.json";
 import {
   CHAT_HELPER_URL,
-  INSTAGRAM_URL,
-  STEVE_PHOTO,
-  STEVE_PHOTO_IS_PLACEHOLDER,
-  STEVE_PHOTO_WEBP,
   YOUTUBE_URL,
 } from "./config.js";
 
@@ -19,9 +15,6 @@ const searchToggle = document.querySelector(".search-toggle");
 const searchPanel = document.querySelector("#site-search");
 const searchInput = document.querySelector("#search-input");
 const searchResults = document.querySelector("#search-results");
-const instagramLink = document.querySelector("#instagram-link");
-const instagramFooter = document.querySelector("#instagram-footer");
-
 navToggle?.addEventListener("click", () => {
   const open = nav.classList.toggle("is-open");
   navToggle.setAttribute("aria-expanded", String(open));
@@ -33,35 +26,6 @@ nav?.querySelectorAll("a").forEach((link) => {
     navToggle?.setAttribute("aria-expanded", "false");
   });
 });
-
-function setupInstagram() {
-  const url = String(INSTAGRAM_URL || "").trim();
-  [instagramLink, instagramFooter].forEach((el) => {
-    if (!el) return;
-    if (url) {
-      el.href = url;
-      el.target = "_blank";
-      el.rel = "noopener noreferrer";
-      el.removeAttribute("title");
-      if (el.id === "instagram-link") el.setAttribute("aria-label", "Moto Adventure X on Instagram");
-    } else {
-      el.href = "#about";
-      el.title = "Instagram URL not confirmed yet — add it in src/config.js";
-    }
-  });
-}
-
-function setupStevePhoto() {
-  const img = document.querySelector("#steve-photo");
-  const webp = document.querySelector("#steve-photo-webp");
-  const note = document.querySelector("#steve-photo-note");
-  if (img) img.src = STEVE_PHOTO;
-  if (webp) webp.srcset = STEVE_PHOTO_WEBP;
-  if (note) note.hidden = !STEVE_PHOTO_IS_PLACEHOLDER;
-  if (img && !STEVE_PHOTO_IS_PLACEHOLDER) {
-    img.alt = "Steve Johnson, creator of Moto Adventure X";
-  }
-}
 
 function splitTitle(title) {
   return String(title || "Untitled video")
@@ -277,6 +241,8 @@ function setupActiveNav() {
       const top = el.getBoundingClientRect().top + window.scrollY;
       if (top <= marker) current = section.nav;
     });
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom) current = sections[sections.length - 1].nav;
     setActive(current);
   };
 
@@ -408,8 +374,6 @@ function setupChatHelper() {
   });
 }
 
-setupInstagram();
-setupStevePhoto();
 setupActiveNav();
 setupChatHelper();
 loadVideos().then((videos) => setupSearch(videos || []));
