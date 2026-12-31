@@ -561,6 +561,12 @@ h2 {
   min-height: 280px;
 }
 
+.feature-panel img.garage-fe350-photo {
+  object-fit: contain;
+  object-position: center;
+  background: #10140c;
+}
+
 .feature-panel::after {
   content: "";
   position: absolute;
